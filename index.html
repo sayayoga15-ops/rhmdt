@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for rahmadita</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+background: url('foto.jpg') no-repeat center center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+position:relative;
+}
+
+body::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+backdrop-filter: blur(6px);
+z-index:0;
+}
+
+.card{
+position:relative;
+z-index:1;
+}
+
+.card{
+max-width:800px;
+width:90%;
+padding:50px;
+text-align:center;
+}
+
+.slide{
+display:none;
+opacity:0;
+transition:opacity .6s ease;
+}
+
+.slide.active{
+display:block;
+opacity:1;
+}
+
+.text{
+font-size:18px;
+line-height:1.9;
+min-height:180px;
+color:#eaeaea;
+white-space:pre-line;
+}
+
+#openingText{
+font-family:'Pacifico', cursive;
+font-size:26px;
+}
+
+button{
+margin:25px 10px 0 10px;
+padding:10px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:black;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#ddd;
+}
+
+#runawayBtn{
+position:relative;
+}
+
+.tease{
+font-size:14px;
+margin-top:5px;
+opacity:0;
+transition:opacity .3s;
+}
+
+.tease.show{
+opacity:1;
+}
+
+.fadeMessage{
+opacity:0;
+margin-top:20px;
+transition:opacity 1.5s;
+}
+
+.fadeMessage.show{
+opacity:1;
+}
+
+input{
+padding:12px;
+border-radius:25px;
+border:none;
+outline:none;
+text-align:center;
+width:200px;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="login">
+<h2>private page</h2>
+<p>masukin tanggal spesial kamu 🤍</p>
+<input type="password" id="password">
+<br>
+<button onclick="checkPass()">masuk</button>
+</div>
+
+<div class="card" id="main" style="display:none;">
+
+<div class="slide active">
+<div class="text" id="openingText"></div>
+</div>
+
+<div class="slide"><div class="text" id="text1"></div></div>
+<div class="slide"><div class="text" id="text2"></div></div>
+<div class="slide"><div class="text" id="text3"></div></div>
+<div class="slide"><div class="text" id="text4"></div></div>
+<div class="slide"><div class="text" id="text5"></div></div>
+<div class="slide"><div class="text" id="text6"></div></div>
+
+<div class="slide">
+<div class="text">
+harus janji sama aku kalau di umur 21 ini bahagia ya?
+
+<br><br>
+<button onclick="finalMessage()">okeee sayang</button>
+<button id="runawayBtn">gatau</button>
+<div class="tease" id="teaseText">eh jangan itu 😌</div>
+
+<div class="fadeMessage" id="thanksText">
+makasih ya 🤍, CHATTT AKU SEKARANG
+</div>
+</div>
+</div>
+
+<div>
+<button onclick="prevSlide()">sebelumnya</button>
+<button onclick="nextSlide()">lanjut</button>
+</div>
+
+</div>
+
+<audio id="bgm" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const opening = `haii rahmadita, selamat ulang tahun ke 21 yaa 🤍
+aku ada beberapa pesan sama kamu, dibacaa yaaa...`;
+
+const slides = [
+`21 itu bukan cuma soal angka yang nambah. itu tentang semua hal yang sudah kamu lewatin sampai titik ini. tentang capek yang nggak selalu kamu ceritain, tentang tanggung jawab yang kamu jalanin walaupun kadang pengen istirahat, tentang ekspektasi orang-orang yang mungkin diam-diam kamu pikul sendiri. dan kamu tetap berdiri sejauh ini. itu bukan hal kecil.`,
+
+`jadi aslab, jadi mahasiswa, jadi seseorang yang sering diandelin — itu pasti nggak ringan. kamu harus terlihat tenang, harus terlihat ngerti, harus tetap profesional walaupun mungkin lagi nggak baik-baik aja. tapi kamu jalanin itu semua tanpa banyak drama, tanpa banyak ngeluh. itu yang bikin kamu beda.`,
+
+`di umur 21 ini, aku cuma berharap hidupmu mulai terasa lebih ramah ke kamu. semoga kamu nggak lagi terlalu keras sama diri sendiri. semoga kamu mulai percaya kalau kamu nggak harus selalu jadi yang paling kuat. nggak apa-apa capek. nggak apa-apa butuh jeda. kamu juga manusia yang pantas dimengerti, bukan cuma dimintai pengertian.`,
+
+`semoga semua hal yang kamu perjuangin sekarang — entah itu nilai, masa depan, keluarga, atau mimpi yang mungkin belum kamu ceritain ke banyak orang — pelan-pelan nemuin jalannya. semoga kamu nggak cuma sukses secara akademik, tapi juga bahagia secara utuh.`,
+
+`dan kalau suatu hari kamu ngerasa ragu sama diri sendiri, semoga kamu inget kalau ada orang-orang yang ngeliat kamu lebih dari yang kamu kira. yang nganggep kamu berharga bukan cuma karena kamu pintar atau tanggung jawab, tapi karena kamu adalah kamu.`,
+
+`umur 21 ini semoga jadi titik di mana kamu makin kenal sama diri sendiri, makin yakin sama langkahmu, dan makin sadar kalau kamu layak dapat hal-hal baik tanpa harus ngerasa bersalah.`,
+
+`terima kasih sudah bertahan sejauh ini. dan semoga tahun ini, kamu nggak cuma tumbuh… tapi juga ngerasa dicukupkan dan disayang dengan cara yang tulus. 🤍`
+];
+
+let current = 0;
+let typing;
+
+function typeText(text, element){
+clearInterval(typing);
+element.innerHTML="";
+let i=0;
+typing=setInterval(()=>{
+if(i<text.length){
+element.innerHTML+=text.charAt(i);
+i++;
+}else{
+clearInterval(typing);
+}
+},20);
+}
+
+function showSlide(index){
+const all=document.querySelectorAll(".slide");
+all.forEach(s=>s.classList.remove("active"));
+all[index].classList.add("active");
+
+if(index===0){
+typeText(opening, document.getElementById("openingText"));
+}
+else if(index<=slides.length){
+typeText(slides[index-1], document.getElementById("text"+index));
+}
+}
+
+function nextSlide(){
+if(current < document.querySelectorAll(".slide").length-1){
+current++;
+showSlide(current);
+}
+}
+
+function prevSlide(){
+if(current>0){
+current--;
+showSlide(current);
+}
+}
+
+function finalMessage(){
+document.getElementById("thanksText").classList.add("show");
+}
+
+function checkPass(){
+if(document.getElementById("password").value==="270205"){
+document.getElementById("login").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("bgm").play();
+showSlide(0);
+}else{
+alert("password salah 😅");
+}
+}
+
+window.onload=function(){
+const runaway=document.getElementById("runawayBtn");
+const tease=document.getElementById("teaseText");
+
+runaway.addEventListener("mouseover",()=>{
+const x=Math.random()*200-100;
+const y=Math.random()*200-100;
+runaway.style.transform=`translate(${x}px,${y}px)`;
+tease.classList.add("show");
+setTimeout(()=>tease.classList.remove("show"),800);
+});
+};
+</script>
+
+</body>
+</html>
